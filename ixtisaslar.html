@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İxtisaslar — Memarlıq və İnşaat Kolleci</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --primary:#1a3a5c;--primary-light:#2a5080;--accent:#c8a84b;--accent-light:#e2c870;
+  --white:#ffffff;--cream:#f8f5ef;--cream2:#f0ebe0;--gray-light:#e8e4da;
+  --text-dark:#1e1e1e;--text-mid:#3a3530;--text-muted:#7a7068;--topbar-bg:#12293f;
+  --shadow:0 4px 24px rgba(26,58,92,.10);--shadow-sm:0 2px 8px rgba(26,58,92,.07);
+  --radius:8px;--radius-lg:16px;--transition:.25s ease;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--cream);color:var(--text-dark);font-size:16px;line-height:1.6;}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--topbar-bg);color:#aabccc;font-size:12.5px;padding:6px 0;border-bottom:1px solid rgba(200,168,75,.25);}
+.topbar-inner{max-width:1280px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.topbar-left{display:flex;align-items:center;gap:16px;}
+.topbar-right{display:flex;align-items:center;gap:14px;}
+.lang-switcher{display:flex;gap:4px;}
+.lang-switcher a{color:#aabccc;text-decoration:none;padding:2px 7px;border-radius:3px;font-weight:500;transition:var(--transition);}
+.lang-switcher a:hover,.lang-switcher a.active{color:var(--accent);background:rgba(200,168,75,.12);}
+.topbar-divider{width:1px;height:14px;background:rgba(200,168,75,.2);}
+.social-icons{display:flex;gap:10px;}
+.social-icons a{color:#aabccc;font-size:13px;transition:var(--transition);width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:50%;}
+.social-icons a:hover{color:var(--accent);background:rgba(200,168,75,.1);}
+.topbar-search{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid rgba(200,168,75,.2);border-radius:20px;padding:3px 10px;cursor:pointer;color:#aabccc;font-size:12px;transition:var(--transition);}
+.topbar-search:hover{background:rgba(200,168,75,.1);border-color:var(--accent);color:var(--accent);}
+.accessibility-btn{color:#aabccc;cursor:pointer;font-size:13px;padding:3px 8px;border-radius:4px;border:1px solid rgba(200,168,75,.2);background:transparent;transition:var(--transition);display:flex;align-items:center;gap:5px;}
+.accessibility-btn:hover{color:var(--accent);border-color:var(--accent);}
+
+/* ── NAVBAR ── */
+.navbar{background:var(--white);position:sticky;top:0;z-index:1000;box-shadow:var(--shadow);border-bottom:2px solid var(--accent);}
+.navbar-inner{max-width:1280px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px;}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0;}
+.logo-icon{width:48px;height:48px;background:var(--primary);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:22px;}
+.logo-text{line-height:1.2;}
+.logo-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--primary);display:block;}
+.logo-sub{font-size:11px;color:var(--text-muted);display:block;letter-spacing:.03em;}
+.nav-menu{display:flex;align-items:center;gap:2px;list-style:none;flex:1;justify-content:center;}
+.nav-item{position:relative;}
+.nav-link{display:flex;align-items:center;gap:5px;padding:8px 12px;color:var(--text-mid);text-decoration:none;font-size:13.5px;font-weight:500;border-radius:var(--radius);white-space:nowrap;transition:var(--transition);cursor:pointer;border:none;background:transparent;font-family:inherit;}
+.nav-link i{font-size:11px;transition:transform .2s;}
+.nav-link:hover{background:var(--cream2);color:var(--primary);}
+.nav-item:hover>.nav-link{background:var(--primary);color:var(--white);}
+.nav-item:hover>.nav-link i{transform:rotate(180deg);}
+.nav-item.active>.nav-link{background:var(--primary);color:var(--white);}
+.dropdown{position:absolute;top:calc(100% + 8px);left:0;background:var(--white);border-radius:var(--radius-lg);box-shadow:0 16px 48px rgba(26,58,92,.18);border:1px solid var(--gray-light);border-top:3px solid var(--accent);min-width:220px;padding:8px 0;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,visibility .2s,transform .2s;z-index:200;}
+.nav-item:hover>.dropdown{opacity:1;visibility:visible;transform:translateY(0);}
+.dropdown a{display:flex;align-items:center;gap:10px;padding:9px 18px;color:var(--text-mid);text-decoration:none;font-size:13px;transition:var(--transition);}
+.dropdown a:hover{background:var(--cream);color:var(--primary);padding-left:22px;}
+.dropdown a.active-link{background:var(--cream);color:var(--primary);font-weight:600;border-left:3px solid var(--accent);padding-left:15px;}
+.dropdown a i{color:var(--accent);font-size:14px;width:16px;}
+.dropdown-divider{height:1px;background:var(--gray-light);margin:6px 0;}
+.portal-btn{background:var(--accent);color:var(--primary);padding:9px 18px;border-radius:var(--radius);font-weight:600;font-size:13px;text-decoration:none;display:flex;align-items:center;gap:7px;white-space:nowrap;transition:var(--transition);flex-shrink:0;border:2px solid var(--accent);}
+.portal-btn:hover{background:var(--primary);color:var(--white);border-color:var(--primary);}
+.mobile-toggle{display:none;background:transparent;border:1.5px solid var(--gray-light);border-radius:var(--radius);width:40px;height:40px;align-items:center;justify-content:center;cursor:pointer;color:var(--primary);font-size:18px;}
+
+/* ── PAGE HERO ── */
+.page-hero{background:var(--primary);padding:52px 0 44px;position:relative;overflow:hidden;}
+.page-hero::before{content:'';position:absolute;right:-80px;top:-80px;width:360px;height:360px;border-radius:50%;border:2px solid rgba(200,168,75,.08);}
+.page-hero::after{content:'';position:absolute;right:60px;bottom:-120px;width:260px;height:260px;border-radius:50%;border:2px solid rgba(200,168,75,.06);}
+.page-hero-inner{max-width:1280px;margin:0 auto;padding:0 24px;position:relative;z-index:1;}
+.breadcrumb{display:flex;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+.breadcrumb a{color:rgba(255,255,255,.6);text-decoration:none;font-size:13px;transition:var(--transition);}
+.breadcrumb a:hover{color:var(--accent);}
+.breadcrumb span{color:rgba(255,255,255,.35);font-size:12px;}
+.breadcrumb .current{color:var(--accent);font-size:13px;font-weight:500;}
+.page-hero-title{font-family:'Playfair Display',serif;font-size:40px;font-weight:700;color:var(--white);margin-bottom:10px;line-height:1.2;}
+.page-hero-sub{color:rgba(255,255,255,.65);font-size:15px;}
+
+/* ── PAGE LAYOUT ── */
+.page-wrapper{max-width:1280px;margin:0 auto;padding:0 24px;}
+.page-body{display:grid;grid-template-columns:240px 1fr;gap:32px;padding:48px 0;}
+.section-label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.section-label::before{content:'';display:inline-block;width:24px;height:2px;background:var(--accent);}
+.section-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--primary);line-height:1.2;margin-bottom:20px;}
+.content-divider{height:1px;background:var(--gray-light);margin:44px 0;}
+
+/* ── SIDEBAR ── */
+.sidebar{position:sticky;top:90px;height:fit-content;}
+.sidebar-box{background:var(--white);border-radius:var(--radius-lg);border:1px solid var(--gray-light);box-shadow:var(--shadow-sm);overflow:hidden;margin-bottom:16px;}
+.sidebar-title{background:var(--primary);color:var(--white);padding:16px 20px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:8px;}
+.sidebar-title i{color:var(--accent);}
+.sidebar-links{padding:8px 0;}
+.sidebar-links a{display:flex;align-items:center;gap:10px;padding:11px 20px;color:var(--text-mid);text-decoration:none;font-size:13.5px;transition:var(--transition);border-left:3px solid transparent;}
+.sidebar-links a:hover{background:var(--cream);color:var(--primary);border-left-color:var(--accent);}
+.sidebar-links a.active{background:var(--cream);color:var(--primary);font-weight:600;border-left-color:var(--accent);}
+.sidebar-links a i{color:var(--accent);width:16px;font-size:13px;}
+
+/* ── FİLTR ── */
+.filter-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
+.filter-tab{padding:8px 18px;border-radius:30px;border:1.5px solid var(--gray-light);background:var(--white);color:var(--text-mid);font-size:13px;font-weight:500;cursor:pointer;transition:var(--transition);font-family:inherit;}
+.filter-tab:hover{border-color:var(--primary);color:var(--primary);}
+.filter-tab.active{background:var(--primary);color:var(--white);border-color:var(--primary);}
+
+/* ── İXTİSAS KARTLARI ── */
+.ixt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+
+.ixt-card{background:var(--white);border-radius:var(--radius-lg);border:1px solid var(--gray-light);box-shadow:var(--shadow-sm);overflow:hidden;transition:var(--transition);display:flex;flex-direction:column;}
+.ixt-card:hover{box-shadow:var(--shadow);border-color:var(--accent);transform:translateY(-4px);}
+
+.ixt-card-top{padding:28px 28px 20px;display:flex;align-items:flex-start;gap:18px;}
+.ixt-icon{width:60px;height:60px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;transition:var(--transition);}
+.ixt-card:hover .ixt-icon{transform:scale(1.08);}
+.ixt-head{flex:1;}
+.ixt-name{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--primary);margin-bottom:5px;line-height:1.3;}
+.ixt-muddet{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;padding:3px 10px;border-radius:4px;margin-bottom:8px;}
+.ixt-desc{font-size:13.5px;color:var(--text-muted);line-height:1.7;}
+
+.ixt-card-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--gray-light);border-bottom:1px solid var(--gray-light);}
+.ixt-stat{padding:14px 12px;text-align:center;border-right:1px solid var(--gray-light);}
+.ixt-stat:last-child{border-right:none;}
+.ixt-stat-num{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--primary);line-height:1;}
+.ixt-stat-lbl{font-size:10px;color:var(--text-muted);margin-top:3px;text-transform:uppercase;letter-spacing:.06em;}
+
+.ixt-card-body{padding:20px 28px;flex:1;display:flex;flex-direction:column;gap:14px;}
+.ixt-section-head{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--text-muted);margin-bottom:6px;}
+.ixt-fanler{display:flex;flex-wrap:wrap;gap:5px;}
+.ixt-fan{font-size:11.5px;background:var(--cream);color:var(--text-mid);padding:4px 10px;border-radius:4px;border:1px solid var(--gray-light);}
+.ixt-imkanlar{display:flex;flex-direction:column;gap:6px;}
+.ixt-imkan{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-mid);}
+.ixt-imkan i{color:var(--accent);width:14px;}
+
+.ixt-card-footer{padding:16px 28px;background:var(--cream);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.ixt-qebul-bal{font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:5px;}
+.ixt-qebul-bal strong{color:var(--primary);}
+.ixt-btn{display:inline-flex;align-items:center;gap:6px;background:var(--primary);color:var(--white);padding:9px 18px;border-radius:var(--radius);font-size:13px;font-weight:600;text-decoration:none;transition:var(--transition);}
+.ixt-btn:hover{background:var(--accent);color:var(--primary);}
+
+/* ── FOOTER ── */
+.footer{background:var(--topbar-bg);color:#aabccc;padding-top:56px;}
+.footer-grid{max-width:1280px;margin:0 auto;padding:0 24px 40px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;border-bottom:1px solid rgba(200,168,75,.2);}
+.footer-logo{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.footer-logo-icon{width:44px;height:44px;background:var(--accent);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:20px;flex-shrink:0;}
+.footer-brand{font-family:'Playfair Display',serif;color:var(--white);font-size:15px;font-weight:600;}
+.footer-desc{font-size:13px;line-height:1.7;color:#8a9db0;margin-bottom:20px;}
+.footer-contacts{display:flex;flex-direction:column;gap:8px;}
+.footer-contacts a,.footer-contacts span{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:#8a9db0;text-decoration:none;transition:var(--transition);}
+.footer-contacts a:hover{color:var(--accent);}
+.footer-contacts i{color:var(--accent);font-size:14px;margin-top:2px;flex-shrink:0;}
+.footer-col-title{font-size:13px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:.1em;margin-bottom:18px;padding-bottom:10px;border-bottom:1.5px solid rgba(200,168,75,.3);}
+.footer-links{display:flex;flex-direction:column;gap:8px;}
+.footer-links a{color:#8a9db0;text-decoration:none;font-size:13px;transition:var(--transition);display:flex;align-items:center;gap:6px;}
+.footer-links a:hover{color:var(--accent);padding-left:4px;}
+.footer-links a::before{content:'›';color:var(--accent);font-size:14px;}
+.footer-bottom{max-width:1280px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.footer-copyright{font-size:12px;color:#5a7080;}
+.footer-social{display:flex;gap:10px;}
+.footer-social a{width:34px;height:34px;border-radius:50%;border:1px solid rgba(200,168,75,.25);display:flex;align-items:center;justify-content:center;color:#8a9db0;font-size:14px;transition:var(--transition);text-decoration:none;}
+.footer-social a:hover{background:var(--accent);color:var(--primary);border-color:var(--accent);}
+
+/* ── MOBILE NAV ── */
+.mobile-nav{display:none;position:fixed;inset:0;z-index:2000;flex-direction:column;}
+.mobile-nav.open{display:flex;}
+.mobile-overlay{position:absolute;inset:0;background:rgba(12,28,48,.6);backdrop-filter:blur(2px);}
+.mobile-panel{position:relative;background:var(--white);width:300px;max-width:85vw;height:100%;overflow-y:auto;z-index:1;display:flex;flex-direction:column;}
+.mobile-panel-head{background:var(--primary);padding:20px 20px 16px;display:flex;align-items:center;justify-content:space-between;}
+.mobile-panel-head .logo-title{color:var(--white);font-size:14px;}
+.mobile-close{background:rgba(255,255,255,.1);border:none;color:var(--white);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;}
+.mobile-menu{flex:1;padding:12px 0;}
+.mobile-menu-item{border-bottom:1px solid var(--gray-light);}
+.mobile-menu-link{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;color:var(--text-mid);text-decoration:none;font-size:15px;font-weight:500;cursor:pointer;transition:var(--transition);background:transparent;border:none;width:100%;text-align:left;font-family:inherit;}
+.mobile-menu-link:hover{background:var(--cream);color:var(--primary);}
+.mobile-submenu{background:var(--cream);display:none;}
+.mobile-submenu.open{display:block;}
+.mobile-submenu a{display:flex;align-items:center;gap:10px;padding:11px 20px 11px 32px;color:var(--text-muted);text-decoration:none;font-size:13px;border-bottom:1px solid rgba(0,0,0,.04);transition:var(--transition);}
+.mobile-submenu a:hover,.mobile-submenu a.active-mob{color:var(--primary);background:var(--cream2);}
+.mobile-submenu a.active-mob{font-weight:600;}
+.mobile-submenu a i{color:var(--accent);width:14px;}
+.mobile-portal{padding:16px 20px;background:var(--cream);}
+.mobile-portal a{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:var(--primary);font-weight:600;font-size:14px;padding:13px;border-radius:var(--radius);text-decoration:none;}
+.search-modal{display:none;position:fixed;inset:0;z-index:3000;background:rgba(12,28,48,.7);backdrop-filter:blur(4px);align-items:flex-start;justify-content:center;padding-top:120px;}
+.search-modal.open{display:flex;}
+.search-box{background:var(--white);border-radius:var(--radius-lg);padding:28px;width:100%;max-width:580px;box-shadow:0 32px 80px rgba(12,28,48,.35);}
+.search-label{font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;}
+.search-input-wrap{display:flex;gap:10px;}
+.search-input{flex:1;padding:12px 16px;border:1.5px solid var(--gray-light);border-radius:var(--radius);font-size:16px;color:var(--text-dark);outline:none;font-family:inherit;background:var(--cream);}
+.search-input:focus{border-color:var(--accent);background:var(--white);}
+.search-submit{background:var(--primary);color:var(--white);border:none;padding:12px 20px;border-radius:var(--radius);cursor:pointer;font-size:16px;}
+.search-close-btn{display:block;margin-top:12px;text-align:right;font-size:12px;color:var(--text-muted);cursor:pointer;background:none;border:none;font-family:inherit;}
+
+/* ════ RESPONSIVE ════ */
+@media(max-width:1200px){
+  .nav-link{font-size:12.5px;padding:8px 8px;}
+  .portal-btn .portal-btn-text{display:none;}
+  .portal-btn{padding:9px 12px;}
+  .ixt-grid{grid-template-columns:1fr;}
+}
+@media(max-width:960px){
+  .nav-menu,.portal-btn{display:none;}
+  .mobile-toggle{display:flex;}
+  .navbar-inner{height:64px;padding:0 16px;}
+  .page-body{grid-template-columns:1fr;}
+  .sidebar{position:static;}
+}
+@media(max-width:768px){
+  .topbar-inner{flex-direction:column;gap:7px;padding:8px 16px;}
+  .topbar-left{gap:10px;justify-content:center;}
+  .topbar-right{gap:8px;justify-content:center;}
+  .topbar-divider{display:none;}
+  .navbar-inner{height:60px;padding:0 14px;}
+  .page-hero-title{font-size:28px;}
+  .page-wrapper{padding:0 16px;}
+  .page-body{padding:32px 0;gap:24px;}
+  .ixt-card-top{padding:20px 20px 16px;gap:14px;}
+  .ixt-icon{width:48px;height:48px;font-size:20px;}
+  .ixt-card-body{padding:16px 20px;}
+  .ixt-card-footer{padding:14px 20px;}
+  .ixt-card-stats{grid-template-columns:repeat(3,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px;padding-bottom:32px;}
+  .footer-bottom{flex-direction:column;align-items:center;text-align:center;gap:12px;}
+}
+@media(max-width:480px){
+  .accessibility-btn span{display:none;}
+  .topbar-search span{display:none;}
+  .page-hero{padding:36px 0 30px;}
+  .page-hero-title{font-size:22px;}
+  .ixt-card-stats{grid-template-columns:repeat(3,1fr);}
+  .footer-grid{grid-template-columns:1fr;}
+}
+body.font-lg{font-size:18px;}
+body.high-contrast{filter:contrast(1.5);}
+</style>
+</head>
+<body>
+
+<!-- ═══ TOP BAR ═══ -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <div class="lang-switcher"><a href="#" class="active">AZ</a><a href="#">EN</a><a href="#">RU</a></div>
+      <div class="topbar-divider"></div>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+      <div class="topbar-divider"></div>
+      <span class="topbar-phone" style="font-size:12px;"><i class="fas fa-phone" style="margin-right:5px;color:#c8a84b;"></i>+994 12 XXX XX XX</span>
+    </div>
+    <div class="topbar-right">
+      <button class="accessibility-btn" onclick="toggleFontSize()"><i class="fas fa-text-height"></i><span>A+</span></button>
+      <button class="accessibility-btn" onclick="toggleContrast()"><i class="fas fa-adjust"></i></button>
+      <div class="topbar-search" onclick="openSearch()"><i class="fas fa-search"></i><span>Axtar...</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="kolec_ana_sehife.html" class="logo">
+      <div class="logo-icon"><i class="fas fa-landmark"></i></div>
+      <div class="logo-text">
+        <span class="logo-title">Memarlıq və İnşaat Kolleci</span>
+        <span class="logo-sub">Azərbaycan Respublikası — Bakı</span>
+      </div>
+    </a>
+    <ul class="nav-menu">
+      <li class="nav-item"><a href="kolec_ana_sehife.html" class="nav-link"><i class="fas fa-home" style="font-size:14px;"></i> Ana Səhifə</a></li>
+      <li class="nav-item">
+        <span class="nav-link">Kollecimiz <i class="fas fa-chevron-down"></i></span>
+        <div class="dropdown">
+          <a href="rehberlik.html"><i class="fas fa-users"></i> Rəhbərlik</a>
+          <a href="tarix_missiya.html"><i class="fas fa-history"></i> Tarix və Missiya</a>
+          <a href="struktur.html"><i class="fas fa-sitemap"></i> Struktur</a>
+          <a href="#"><i class="fas fa-file-alt"></i> Nizamnamə və Hüquqi Sənədlər</a>
+          <div class="dropdown-divider"></div>
+          <a href="fenn_birlesmeleri.html"><i class="fas fa-chalkboard-teacher"></i> Fənn Birləşmələri</a>
+        </div>
+      </li>
+      <li class="nav-item active">
+        <span class="nav-link">Tədris <i class="fas fa-chevron-down"></i></span>
+        <div class="dropdown">
+          <a href="ixtisaslar.html" class="active-link"><i class="fas fa-drafting-compass"></i> İxtisaslar</a>
+          <a href="#"><i class="fas fa-book-open"></i> Tədris Planları</a>
+          <a href="#"><i class="fas fa-calendar-alt"></i> Akademik Təqvim</a>
+          <a href="#"><i class="fas fa-table"></i> Dərs Cədvəlləri</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <span class="nav-link">Tələbələr <i class="fas fa-chevron-down"></i></span>
+        <div class="dropdown">
+          <a href="#"><i class="fas fa-user-friends"></i> Tələbə Şurası / TGT</a>
+          <a href="#"><i class="fas fa-gavel"></i> İntizam Qaydaları</a>
+          <a href="#"><i class="fas fa-award"></i> Təqaüdlər və Güzəştlər</a>
+          <a href="#"><i class="fas fa-palette"></i> Tələbə Əl İşləri / Sərgilər</a>
+          <div class="dropdown-divider"></div>
+          <a href="#"><i class="fas fa-question-circle"></i> Tez-tez Verilən Suallar</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <span class="nav-link">Abituriyent <i class="fas fa-chevron-down"></i></span>
+        <div class="dropdown">
+          <a href="#"><i class="fas fa-clipboard-list"></i> Qəbul Qaydaları</a>
+          <a href="#"><i class="fas fa-folder-open"></i> Tələb olunan Sənədlər</a>
+          <a href="#"><i class="fas fa-chart-line"></i> Keçid Balları</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <span class="nav-link">Media <i class="fas fa-chevron-down"></i></span>
+        <div class="dropdown">
+          <a href="#"><i class="fas fa-newspaper"></i> Yeniliklər və Elanlar</a>
+          <a href="#"><i class="fas fa-images"></i> Foto / Video Qalereya</a>
+          <a href="#"><i class="fas fa-calendar-check"></i> Tədbirlər</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="kolec_ana_sehife.html#elaqs" class="nav-link">Əlaqə</a></li>
+    </ul>
+    <a href="#" class="portal-btn"><i class="fas fa-sign-in-alt"></i><span class="portal-btn-text"> Tələbə Portalı</span></a>
+    <button class="mobile-toggle" onclick="openMobileNav()"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- ═══ MOBILE NAV ═══ -->
+<div class="mobile-nav" id="mobileNav">
+  <div class="mobile-overlay" onclick="closeMobileNav()"></div>
+  <div class="mobile-panel">
+    <div class="mobile-panel-head">
+      <div class="logo-text"><span class="logo-title">MİK — Bakı</span><span style="font-size:10px;color:rgba(255,255,255,.6);display:block;">Memarlıq və İnşaat Kolleci</span></div>
+      <button class="mobile-close" onclick="closeMobileNav()"><i class="fas fa-times"></i></button>
+    </div>
+    <nav class="mobile-menu">
+      <div class="mobile-menu-item"><a href="kolec_ana_sehife.html" class="mobile-menu-link"><span><i class="fas fa-home" style="color:var(--accent);margin-right:10px;"></i>Ana Səhifə</span></a></div>
+      <div class="mobile-menu-item">
+        <button class="mobile-menu-link" onclick="toggleMobileSubmenu(this)"><span><i class="fas fa-university" style="color:var(--accent);margin-right:10px;"></i>Kollecimiz</span><i class="fas fa-chevron-down" style="font-size:11px;color:var(--text-muted);"></i></button>
+        <div class="mobile-submenu">
+          <a href="rehberlik.html"><i class="fas fa-users"></i>Rəhbərlik</a>
+          <a href="tarix_missiya.html"><i class="fas fa-history"></i>Tarix və Missiya</a>
+          <a href="struktur.html"><i class="fas fa-sitemap"></i>Struktur</a>
+          <a href="#"><i class="fas fa-file-alt"></i>Nizamnamə</a>
+          <a href="fenn_birlesmeleri.html"><i class="fas fa-chalkboard-teacher"></i>Fənn Birləşmələri</a>
+        </div>
+      </div>
+      <div class="mobile-menu-item">
+        <button class="mobile-menu-link" onclick="toggleMobileSubmenu(this)"><span><i class="fas fa-graduation-cap" style="color:var(--accent);margin-right:10px;"></i>Tədris</span><i class="fas fa-chevron-down" style="font-size:11px;color:var(--text-muted);transform:rotate(180deg);"></i></button>
+        <div class="mobile-submenu open">
+          <a href="ixtisaslar.html" class="active-mob"><i class="fas fa-drafting-compass"></i>İxtisaslar</a>
+          <a href="#"><i class="fas fa-book-open"></i>Tədris Planları</a>
+          <a href="#"><i class="fas fa-calendar-alt"></i>Akademik Təqvim</a>
+          <a href="#"><i class="fas fa-table"></i>Dərs Cədvəlləri</a>
+        </div>
+      </div>
+      <div class="mobile-menu-item">
+        <button class="mobile-menu-link" onclick="toggleMobileSubmenu(this)"><span><i class="fas fa-user-graduate" style="color:var(--accent);margin-right:10px;"></i>Tələbələr</span><i class="fas fa-chevron-down" style="font-size:11px;color:var(--text-muted);"></i></button>
+        <div class="mobile-submenu"><a href="#"><i class="fas fa-user-friends"></i>Tələbə Şurası</a><a href="#"><i class="fas fa-gavel"></i>İntizam Qaydaları</a><a href="#"><i class="fas fa-award"></i>Təqaüdlər</a><a href="#"><i class="fas fa-palette"></i>Sərgilər</a><a href="#"><i class="fas fa-question-circle"></i>FAQ</a></div>
+      </div>
+      <div class="mobile-menu-item">
+        <button class="mobile-menu-link" onclick="toggleMobileSubmenu(this)"><span><i class="fas fa-pen-alt" style="color:var(--accent);margin-right:10px;"></i>Abituriyent</span><i class="fas fa-chevron-down" style="font-size:11px;color:var(--text-muted);"></i></button>
+        <div class="mobile-submenu"><a href="#"><i class="fas fa-clipboard-list"></i>Qəbul Qaydaları</a><a href="#"><i class="fas fa-folder-open"></i>Sənədlər</a><a href="#"><i class="fas fa-chart-line"></i>Keçid Balları</a></div>
+      </div>
+      <div class="mobile-menu-item">
+        <button class="mobile-menu-link" onclick="toggleMobileSubmenu(this)"><span><i class="fas fa-photo-video" style="color:var(--accent);margin-right:10px;"></i>Media</span><i class="fas fa-chevron-down" style="font-size:11px;color:var(--text-muted);"></i></button>
+        <div class="mobile-submenu"><a href="#"><i class="fas fa-newspaper"></i>Xəbərlər</a><a href="#"><i class="fas fa-images"></i>Qalereya</a><a href="#"><i class="fas fa-calendar-check"></i>Tədbirlər</a></div>
+      </div>
+      <div class="mobile-menu-item"><a href="kolec_ana_sehife.html#elaqs" class="mobile-menu-link" onclick="closeMobileNav()"><span><i class="fas fa-envelope" style="color:var(--accent);margin-right:10px;"></i>Əlaqə</span></a></div>
+    </nav>
+    <div class="mobile-portal"><a href="#"><i class="fas fa-sign-in-alt"></i>Tələbə Portalına Daxil Ol</a></div>
+  </div>
+</div>
+
+<!-- ═══ SEARCH ═══ -->
+<div class="search-modal" id="searchModal" onclick="handleSearchOverlay(event)">
+  <div class="search-box">
+    <p class="search-label"><i class="fas fa-search" style="margin-right:6px;color:var(--accent);"></i>Saytda Axtar</p>
+    <div class="search-input-wrap">
+      <input type="text" class="search-input" placeholder="İxtisas, fənn axtarın..." id="searchInput">
+      <button class="search-submit"><i class="fas fa-search"></i></button>
+    </div>
+    <button class="search-close-btn" onclick="closeSearch()">Bağla <i class="fas fa-times"></i></button>
+  </div>
+</div>
+
+<!-- ═══ PAGE HERO ═══ -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb">
+      <a href="kolec_ana_sehife.html"><i class="fas fa-home"></i> Ana Səhifə</a>
+      <span><i class="fas fa-chevron-right"></i></span>
+      <a href="#">Tədris</a>
+      <span><i class="fas fa-chevron-right"></i></span>
+      <span class="current">İxtisaslar</span>
+    </div>
+    <h1 class="page-hero-title">İxtisaslar</h1>
+    <p class="page-hero-sub">Kollecdə mövcud olan bütün ixtisaslar, tədris müddəti, fənlər və imkanlar</p>
+  </div>
+</div>
+
+<!-- ═══ MƏZMUN ═══ -->
+<div class="page-wrapper">
+  <div class="page-body">
+
+    <!-- Yan panel -->
+    <aside class="sidebar">
+      <div class="sidebar-box">
+        <div class="sidebar-title"><i class="fas fa-graduation-cap"></i> Tədris</div>
+        <div class="sidebar-links">
+          <a href="ixtisaslar.html" class="active"><i class="fas fa-drafting-compass"></i> İxtisaslar</a>
+          <a href="#"><i class="fas fa-book-open"></i> Tədris Planları</a>
+          <a href="#"><i class="fas fa-calendar-alt"></i> Akademik Təqvim</a>
+          <a href="#"><i class="fas fa-table"></i> Dərs Cədvəlləri</a>
+        </div>
+      </div>
+      <!-- Qısa statistika -->
+      <div class="sidebar-box">
+        <div class="sidebar-title"><i class="fas fa-chart-bar"></i> Statistika</div>
+        <div style="padding:16px;">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--gray-light);">
+              <span style="font-size:13px;color:var(--text-muted);">Cəmi ixtisas</span>
+              <span style="font-size:18px;font-weight:700;color:var(--primary);font-family:'Playfair Display',serif;">6</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--gray-light);">
+              <span style="font-size:13px;color:var(--text-muted);">Aktiv tələbə</span>
+              <span style="font-size:18px;font-weight:700;color:var(--primary);font-family:'Playfair Display',serif;">2400+</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--gray-light);">
+              <span style="font-size:13px;color:var(--text-muted);">Tədris ili</span>
+              <span style="font-size:18px;font-weight:700;color:var(--primary);font-family:'Playfair Display',serif;">3 il</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;">
+              <span style="font-size:13px;color:var(--text-muted);">Məzun sayı</span>
+              <span style="font-size:18px;font-weight:700;color:var(--primary);font-family:'Playfair Display',serif;">15 000+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Əsas məzmun -->
+    <main>
+      <div class="section-label">Proqramlarımız</div>
+      <div class="section-title">Mövcud İxtisaslar</div>
+
+      <!-- Filtr -->
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="filterIxt('all',this)">Hamısı</button>
+        <button class="filter-tab" onclick="filterIxt('texniki',this)">Texniki</button>
+        <button class="filter-tab" onclick="filterIxt('dizayn',this)">Dizayn</button>
+        <button class="filter-tab" onclick="filterIxt('it',this)">İnformasiya Texnologiyaları</button>
+        <button class="filter-tab" onclick="filterIxt('muhendis',this)">Mühəndislik</button>
+      </div>
+
+      <div class="ixt-grid" id="ixtGrid">
+
+        <!-- 1. Memarlıq -->
+        <div class="ixt-card" data-cat="dizayn">
+          <div class="ixt-card-top">
+            <div class="ixt-icon" style="background:rgba(26,58,92,.08);color:var(--primary);"><i class="fas fa-drafting-compass"></i></div>
+            <div class="ixt-head">
+              <div class="ixt-name">Memarlıq</div>
+              <div class="ixt-muddet" style="background:rgba(200,168,75,.12);color:#8a6a00;"><i class="fas fa-clock"></i> 3 il · Gündüz</div>
+              <div class="ixt-desc">Bina və tikili dizaynı, şəhərsalma, mühəndis qrafika və memarlıq tarixi üzrə fundamental biliklər verilir. Məzunlar layihə büroları, tikinti şirkətləri və dövlət qurumlarında çalışır.</div>
+            </div>
+          </div>
+          <div class="ixt-card-stats">
+            <div class="ixt-stat"><div class="ixt-stat-num">420</div><div class="ixt-stat-lbl">Tələbə</div></div>
+            <div class="ixt-stat"><div class="ixt-stat-num">28</div><div class="ixt-stat-lbl">Fənn</div></div>
+            <div class="ixt-stat"><div class="ixt-stat-num">98%</div><div class="ixt-stat-lbl">Məşğulluq</div></div>
+          </div>
+          <div class="ixt-card-body">
+            <div>
+              <div class="ixt-section-head">Əsas fənlər</div>
+              <div class="ixt-fanler">
+                <span class="ixt-fan">Memarlıq qrafıkası</span>
+                <span class="ixt-fan">Bina konstruksiyaları</span>
+                <span class="ixt-fan">Şəhərsalma əsasları</span>
+                <span class="ixt-fan">AutoCAD</span>
+                <span class="ixt-fan">3D modelləşdirmə</span>
+                <span class="ixt-fan">Memarlıq tarixi</span>
+                <span class="ixt-fan">Layihələndirmə</span>
+              </div>
+            </div>
+            <div>
+              <div class="ixt-section-head">İmkanlar</div>
+              <div class="ixt-imkanlar">
+                <div class="ixt-imkan"><i class="fas fa-check-circle"></i> Müasir memarlıq emalatxanası</div>
+                <div class="ixt-imkan"><i class="fas fa-check-circle"></i> Beynəlxalq tərəfdaş şirkətlərdə təcrübə</div>
+                <div class="ixt-imkan"><i class="fas fa-check-circle"></i> İllik sərgi festivalında iştirak</div>
+                <div class="ixt-imkan"><i class="fas fa-check-circle"></i> Tələbə mübadiləsi proqramı</div>
+              </div>
+            </div>
+          </div>
+          <div class="ixt-card-footer">
+            <div class="ixt-qebul-bal"><i class="fas fa-chart-line" style="color:var(--accent);"></i> Keçid balı: <strong>280–320</strong></div>
+            <a href="#" class="ixt-btn"><i class="fas fa-arrow-right"></i> Ətraflı</a>
+          </div>
+        </div>
+
+        <!-- 2. Tikinti İdarəetməsi -->
+        <div class="ixt-card" data-cat="texniki">
+          <div class="ixt-card-top">
+            <div class="ixt-icon" style="background:rgba(200,168,75,.12);color:#8a6a00;"><i class="fas fa-hard-hat"></i></div>
+            <div class="ixt-head">
+              <div class="ixt-name">Tikinti İdarəetməsi</div>
+              <div class="ixt-muddet" style="background:rgba(200,168,75,.12);color:#8a6a00;"><i class="fas fa-clock"></i> 3 il · Gündüz / Qiyabi</div>
+              <div class="ixt-desc">Tikinti layihələrinin planlaşdırılması, smeta hazırlanması, işçi qüvvəsi və resursların idarə edilməsi üzrə praktik bilik verilir.</div>
+            </div>
+          </div>
+          <div class="ixt-card-stats">
+            <div class="ixt-stat"><div class="ixt-stat-num">510</div><div class="ixt-stat-lbl">Tələbə</div></div>
+            <div class="ixt-stat"><div class="ixt-stat-num">32</div><div class="ixt-stat-lbl">Fənn</div></div>
+            <div class="ixt-stat"><div class="ixt-stat-num">96%</div><div class="ixt-stat-lbl">Məşğulluq</div></div>
+          </div>
+          <div class="ixt-card-body">
+            <div>
+              <div class="ixt-section-head">Əsas fənlər</div>
+              <div class="ixt-fanler">
+                <span class="ixt-fan">Tikinti materialları</span>
+                <span class="ixt-fan">Smeta işi</span>
+                <span class="ixt-fan">Layihə idarəetməsi</span>
+                <span class="ixt-fan">Dəmir-beton konstruksiyalar</span>
+                <span class="ixt-fan">BIM texnologiyaları</span>
+                <span class="ixt-fan">Torpaq işləri</span>
+              </div>
+            </div>
+            <div>
+              <div class="ixt-section-head">İmkanlar</div>
+              <div class="ixt-imkanlar">
+                <div class="ixt-imkan"><i class="fas fa-check-circle"></i> Tikinti texnologiyaları laboratoriyası</div>
+                <div class="ixt-imkan"><i class="fas fa-check-circle"></i> İnşaat şirkətlərində sənaye təcrübəsi</div>
+                <div class="ixt-imkan"><i class="fas fa-check-circle"></i> BIM / Revit sertifikatı imkanı</div>
+                <div class="ixt-imkan"><i class="fas fa-check-circle"></i> Qiyabi forma mövcuddur</div>
+              </div>
+            </div>
+          </div>
+          <div class="ixt-card-footer">
+            <div class="ixt-qebul-bal"><i class="fas fa-chart-line" style="color:var(--accent);"></i> Keçid balı: <strong>250–295</strong></div>
+            <a href="#" class="ixt-btn"><i class="fas fa-arrow-right"></i> Ətraflı</a>
+          </div>
+        </div>
+
+        <!-- 3. Dizayn -->
+        <div class="ixt-card" data-cat="dizayn">
+          <div class="ixt-card-top">
+            <div class="ixt-icon" style="background:rgba(156,39,176,.1);color:#6a1b9a;"><i class="fas fa-palette"></i></div>
+            <div class="ixt-head">
+              <div class="ixt-name">Dizayn</div>
+              <div class="ixt-muddet" style="background:rgba(156,39,176,.08);color:#6a1b9a;"><i class="fas fa-clock"></i> 3 il · Gündüz</div>
+              <div class="ixt-desc">İnteryer dizayn, mühit dizaynı, qrafik dizayn və sənətkarlıq sahələrini əhatə edən yaradıcılıq yönümlü proqram. Studiyalar, reklam agentlikləri və memarlıq büroları üçün kadr hazırlığı.</div>
+            </div>
+          </div>
+          <div class="ixt-card-stats">
+            <div class="ixt-stat"><div class="ixt-stat-num">380</div><div class="ixt-stat-lbl">Tələbə</div></div>
+            <div class="ixt-stat"><div class="ixt-stat-num">26</div><div class="ixt-stat-lbl">Fənn</div></div>
+            <div class="ixt-stat"><div class="ixt-stat-num">95%</div><div class="ixt-stat-lbl">Məşğulluq</div></div>
+          </div>
+          <div class="ixt-card-body">
+            <div>
+              <div class="ixt-section-head">Əsas fənlər</div>
+              <div class="ixt-fanler">
+                <span class="ixt-fan">İnteryer dizayn</span>
+                <span class="ixt-fan">Rəng nəzəriyyəsi</span>
+                <span class="ixt-fan">Qrafik dizayn</span>
+                <span class="ixt-fan">3ds Max</span>
+                <span class="ixt-fan">Adobe Creative Suite</span>
+                <span class="ixt-fan">Mühit dizaynı</span>
+                <span class="ixt-fan">Sənətkarlıq</span>
+              </div>
+            </div>
+            <div>
+              <div class="ixt-section-head">İmkanlar</div>
+              <div class="ixt-imkanlar">
+                <div class="ixt-imkan"><i class="fas fa-check-circle"></i> Yaradıcılıq studiyası və emalatxana</div>
+                <div class="ixt-imkan"><i class="fas fa-check-circle"></i> İllik tələbə sərgi festivalı</div>
+                <div class="ixt-imkan"><i class="fas fa-check-circle"></i> Dizayn agentliklərində təcrübə</div>
+                <div class="ixt-imkan"><i class="fas fa-check-circle"></i> Portfolio hazırlıq dəstəyi</div>
+              </div>
+            </div>
+          </div>
+          <div class="ixt-card-footer">
+            <div class="ixt-qebul-bal"><i class="fas fa-chart-line" style="color:var(--accent);"></i> Keçid balı: <strong>260–310</strong></div>
+            <a href="#" class="ixt-btn"><i class="fas fa-arrow-right"></i> Ətraflı</a>
+          </div>
+        </div>
+
+        <!-- 4. İnformasiya Texnologiyaları -->
+        <div class="ixt-card" data-cat="it">
+          <div class="ixt-card-top">
+            <div class="ixt-icon" style="background:rgba(230,81,0,.1);color:#e65100;"><i class="fas fa-laptop-code"></i></div>
+            <div class="ixt-head">
+              <div class="ixt-name">İnformasiya Texnologiyaları</div>
+              <div class="ixt-muddet" style="background:rgba(230,81,0,.08);color:#e65100;"><i class="fas fa-clock"></i> 3 il · Gündüz / Qiyabi</div>
+              <div class="ixt-desc">Proqramlaşdırma, verilənlər bazası, şəbəkə texnologiyaları və BIM sistemlərini əhatə edən müasir tədris proqramı. İnşaat sektorunun rəqəmsal ehtiyaclarına yönəldilmişdir.</div>
+            </div>
+          </div>
+          <div class="ixt-card-stats">
+            <div class="ixt-stat"><div class="ixt-stat-num">320</div><div class="ixt-stat-lbl">Tələbə</div></div>
+            <div class="ixt-stat"><div class="ixt-stat-num">24</div><div class="ixt-stat-lbl">Fənn</div></div>
+            <div class="ixt-stat"><div class="ixt-stat-num">99%</div><div class="ixt-stat-lbl">Məşğulluq</div></div>
+          </div>
+          <div class="ixt-card-body">
+            <div>
+              <div class="ixt-section-head">Əsas fənlər</div>
+              <div class="ixt-fanler">
+                <span class="ixt-fan">Proqramlaşdırma əsasları</span>
+                <span class="ixt-fan">Verilənlər bazası</span>
+                <span class="ixt-fan">AutoCAD</span>
+                <span class="ixt-fan">BIM / Revit</span>
+                <span class="ixt-fan">Şəbəkə texnologiyaları</span>
+                <span class="ixt-fan">Web proqramlaşdırma</span>
+              </div>
+            </div>
+            <div>
+              <div class="ixt-section-head">İmkanlar</div>
+              <div class="ixt-imkanlar">
+                <div class="ixt-imkan"><i class="fas fa-check-circle"></i> Müasir kompüter laboratoriyası</div>
+                <div class="ixt-imkan"><i class="fas fa-check-circle"></i> AutoCAD / BIM sertifikatı imkanı</div>
+                <div class="ixt-imkan"><i class="fas fa-check-circle"></i> İT şirkətlərində sənaye təcrübəsi</div>
+                <div class="ixt-imkan"><i class="fas fa-check-circle"></i> Qiyabi forma mövcuddur</div>
+              </div>
+            </div>
+          </div>
+          <div class="ixt-card-footer">
+            <div class="ixt-qebul-bal"><i class="fas fa-chart-line" style="color:var(--accent);"></i> Keçid balı: <strong>270–315</strong></div>
+            <a href="#" class="ixt-btn"><i class="fas fa-arrow-right"></i> Ətraflı</a>
+          </div>
+        </div>
+
+        <!-- 5. Geodeziya -->
+        <div class="ixt-card" data-cat="muhendis">
+          <div class="ixt-card-top">
+            <div class="ixt-icon" style="background:rgba(46,125,50,.1);color:#2e7d32;"><i class="fas fa-ruler-combined"></i></div>
+            <div class="ixt-head">
+              <div class="ixt-name">Geodeziya</div>
+              <div class="ixt-muddet" style="background:rgba(46,125,50,.08);color:#2e7d32;"><i class="fas fa-clock"></i> 3 il · Gündüz</div>
+              <div class="ixt-desc">Yer ölçmə, xəritəçəkmə, GPS texnologiyaları və torpaq idarəetməsi üzrə ixtisaslaşmış proqram. Kadastr xidmətləri, tikinti şirkətləri və dövlət strukturlarında tələbata cavab verir.</div>
+            </div>
+          </div>
+          <div class="ixt-card-stats">
+            <div class="ixt-stat"><div class="ixt-stat-num">280</div><div class="ixt-stat-lbl">Tələbə</div></div>
+            <div class="ixt-stat"><div class="ixt-stat-num">22</div><div class="ixt-stat-lbl">Fənn</div></div>
+            <div class="ixt-stat"><div class="ixt-stat-num">97%</div><div class="ixt-stat-lbl">Məşğulluq</div></div>
+          </div>
+          <div class="ixt-card-body">
+            <div>
+              <div class="ixt-section-head">Əsas fənlər</div>
+              <div class="ixt-fanler">
+                <span class="ixt-fan">Geodeziya əsasları</span>
+                <span class="ixt-fan">Topografiya</span>
+                <span class="ixt-fan">GPS texnologiyaları</span>
+                <span class="ixt-fan">Xəritəçəkmə</span>
+                <span class="ixt-fan">Kadastr</span>
+                <span class="ixt-fan">Torpaq hüququ</span>
+              </div>
+            </div>
+            <div>
+              <div class="ixt-section-head">İmkanlar</div>
+              <div class="ixt-imkanlar">
+                <div class="ixt-imkan"><i class="fas fa-check-circle"></i> Geodeziya cihazları kabineti</div>
+                <div class="ixt-imkan"><i class="fas fa-check-circle"></i> Sahə ölçmə praktikumları</div>
+                <div class="ixt-imkan"><i class="fas fa-check-circle"></i> Dövlət kadastr orqanlarında təcrübə</div>
+                <div class="ixt-imkan"><i class="fas fa-check-circle"></i> GIS proqram sertifikatı imkanı</div>
+              </div>
+            </div>
+          </div>
+          <div class="ixt-card-footer">
+            <div class="ixt-qebul-bal"><i class="fas fa-chart-line" style="color:var(--accent);"></i> Keçid balı: <strong>245–285</strong></div>
+            <a href="#" class="ixt-btn"><i class="fas fa-arrow-right"></i> Ətraflı</a>
+          </div>
+        </div>
+
+        <!-- 6. Elektrik Mühəndisliyi -->
+        <div class="ixt-card" data-cat="muhendis">
+          <div class="ixt-card-top">
+            <div class="ixt-icon" style="background:rgba(21,101,192,.1);color:#1565c0;"><i class="fas fa-bolt"></i></div>
+            <div class="ixt-head">
+              <div class="ixt-name">Elektrik Mühəndisliyi</div>
+              <div class="ixt-muddet" style="background:rgba(21,101,192,.08);color:#1565c0;"><i class="fas fa-clock"></i> 3 il · Gündüz / Qiyabi</div>
+              <div class="ixt-desc">Elektrik sistemlərinin layihələndirilməsi, bina avtomasiyası, enerji idarəetməsi və elektrik qurğularının texniki xidməti üzrə ixtisaslı kadr hazırlığı.</div>
+            </div>
+          </div>
+          <div class="ixt-card-stats">
+            <div class="ixt-stat"><div class="ixt-stat-num">490</div><div class="ixt-stat-lbl">Tələbə</div></div>
+            <div class="ixt-stat"><div class="ixt-stat-num">30</div><div class="ixt-stat-lbl">Fənn</div></div>
+            <div class="ixt-stat"><div class="ixt-stat-num">97%</div><div class="ixt-stat-lbl">Məşğulluq</div></div>
+          </div>
+          <div class="ixt-card-body">
+            <div>
+              <div class="ixt-section-head">Əsas fənlər</div>
+              <div class="ixt-fanler">
+                <span class="ixt-fan">Elektrotexnika əsasları</span>
+                <span class="ixt-fan">Elektrik dövrələri</span>
+                <span class="ixt-fan">Bina avtomasiyası</span>
+                <span class="ixt-fan">Güc ötürücüləri</span>
+                <span class="ixt-fan">Bərpa olunan enerji</span>
+                <span class="ixt-fan">PLC proqramlaşdırma</span>
+              </div>
+            </div>
+            <div>
+              <div class="ixt-section-head">İmkanlar</div>
+              <div class="ixt-imkanlar">
+                <div class="ixt-imkan"><i class="fas fa-check-circle"></i> Elektrik texnologiyaları laboratoriyası</div>
+                <div class="ixt-imkan"><i class="fas fa-check-circle"></i> Enerji şirkətlərində sənaye təcrübəsi</div>
+                <div class="ixt-imkan"><i class="fas fa-check-circle"></i> Elektrik mühəndisi sertifikatı imkanı</div>
+                <div class="ixt-imkan"><i class="fas fa-check-circle"></i> Qiyabi forma mövcuddur</div>
+              </div>
+            </div>
+          </div>
+          <div class="ixt-card-footer">
+            <div class="ixt-qebul-bal"><i class="fas fa-chart-line" style="color:var(--accent);"></i> Keçid balı: <strong>255–300</strong></div>
+            <a href="#" class="ixt-btn"><i class="fas fa-arrow-right"></i> Ətraflı</a>
+          </div>
+        </div>
+
+      </div><!-- /ixtGrid -->
+    </main>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer" id="elaqs">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo"><div class="footer-logo-icon"><i class="fas fa-landmark"></i></div><div><div class="footer-brand">Memarlıq və İnşaat Kolleci</div><div style="font-size:11px;color:#5a7080;">Bakı, Azərbaycan Respublikası</div></div></div>
+      <p class="footer-desc">Azərbaycanın aparıcı texniki-peşə tədris müəssisəsi kimi gənc nəsilə keyfiyyətli peşə təhsili verməkdəyik.</p>
+      <div class="footer-contacts">
+        <span><i class="fas fa-map-marker-alt"></i>Bakı, Nərimanov r., Üzeyir Hacıbəyov küç. 32</span>
+        <a href="tel:+994121234567"><i class="fas fa-phone"></i>+994 12 XXX XX XX</a>
+        <a href="mailto:info@kolec.edu.az"><i class="fas fa-envelope"></i>info@kolec.edu.az</a>
+        <span><i class="far fa-clock"></i>B.E – Cümə: 09:00 – 18:00</span>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Tez Keçidlər</div>
+      <div class="footer-links"><a href="kolec_ana_sehife.html">Ana Səhifə</a><a href="ixtisaslar.html">İxtisaslar</a><a href="#">Qəbul Qaydaları</a><a href="#">Tədris Planları</a><a href="#">Tələbə Portalı</a></div>
+    </div>
+    <div>
+      <div class="footer-col-title">Tədris</div>
+      <div class="footer-links"><a href="ixtisaslar.html">İxtisaslar</a><a href="#">Tədris Planları</a><a href="#">Akademik Təqvim</a><a href="#">Dərs Cədvəlləri</a></div>
+    </div>
+    <div>
+      <div class="footer-col-title">Faydalı Linklər</div>
+      <div class="footer-links"><a href="#">DİM — Azərbaycan</a><a href="#">Elm və Təhsil Nazirliyi</a><a href="#">Tələbə Şurası</a><a href="#">Karyera Mərkəzi</a><a href="#">Kitabxana</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copyright">© 2025 Memarlıq və İnşaat Kolleci. Bütün hüquqlar qorunur.</div>
+    <div class="footer-social">
+      <a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="position:fixed;bottom:28px;right:28px;width:46px;height:46px;background:var(--primary);color:var(--white);border:none;border-radius:50%;font-size:16px;cursor:pointer;box-shadow:0 4px 16px rgba(26,58,92,.25);display:none;align-items:center;justify-content:center;z-index:999;transition:var(--transition);" onmouseover="this.style.background='var(--accent)';this.style.color='var(--primary)'" onmouseout="this.style.background='var(--primary)';this.style.color='var(--white)'">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+function filterIxt(cat,btn){
+  document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.ixt-card').forEach(c=>{
+    c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none';
+  });
+}
+function openMobileNav(){document.getElementById('mobileNav').classList.add('open');document.body.style.overflow='hidden';}
+function closeMobileNav(){document.getElementById('mobileNav').classList.remove('open');document.body.style.overflow='';}
+function toggleMobileSubmenu(btn){
+  var sub=btn.nextElementSibling,icon=btn.querySelector('.fa-chevron-down'),open=sub.classList.contains('open');
+  document.querySelectorAll('.mobile-submenu.open').forEach(s=>s.classList.remove('open'));
+  document.querySelectorAll('.mobile-menu-link .fa-chevron-down').forEach(i=>i.style.transform='');
+  if(!open){sub.classList.add('open');if(icon)icon.style.transform='rotate(180deg)';}
+}
+function openSearch(){document.getElementById('searchModal').classList.add('open');setTimeout(()=>document.getElementById('searchInput').focus(),100);}
+function closeSearch(){document.getElementById('searchModal').classList.remove('open');}
+function handleSearchOverlay(e){if(e.target===document.getElementById('searchModal'))closeSearch();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSearch();});
+function toggleFontSize(){document.body.classList.toggle('font-lg');}
+function toggleContrast(){document.body.classList.toggle('high-contrast');}
+var btn=document.getElementById('backToTop');
+window.addEventListener('scroll',()=>{if(btn)btn.style.display=window.scrollY>300?'flex':'none';});
+</script>
+</body>
+</html>
